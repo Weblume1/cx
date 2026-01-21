@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ETHAN'S PHOTOGRAPHY | Hunt The Moment</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CORE STYLES --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: #050505; color: #f0f0f0; font-family: 'Space Mono', monospace; overflow-x: hidden; line-height: 1.6; }
+        h1, h2, h3, h4 { font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; }
+        a { text-decoration: none; color: inherit; transition: 0.3s; cursor: pointer;}
+        img { width: 100%; display: block; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 1.2s cubic-bezier(0.17, 0.55, 0.55, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* --- NAVIGATION --- */
+        nav { position: fixed; top: 0; width: 100%; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; z-index: 1000; background: rgba(5, 5, 5, 0.85); backdrop-filter: blur(15px); border-bottom: 1px solid #222; }
+        .nav-logo img { height: 65px; width: auto; border-radius: 4px; transition: 0.3s; cursor: pointer; }
+        .nav-logo img:hover { filter: brightness(1.2); transform: scale(1.02); }
+        .nav-links button { background: none; border: none; color: #fff; font-family: 'Space Mono'; cursor: pointer; margin-left: 35px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; }
+        .btn-book-nav { border: 1px solid #fff !important; padding: 12px 28px; font-weight: 700; }
+        .btn-book-nav:hover { background: #fff !important; color: #000 !important; }
+
+        /* --- HERO --- */
+        .hero { height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; background: url('photo1.jpg.jpeg') no-repeat center center/cover; position: relative; }
+        .hero::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.9) 100%); }
+        .hero-content { position: relative; z-index: 2; max-width: 1000px; padding: 20px; }
+        .hero h1 { font-size: clamp(3.5rem, 12vw, 8rem); line-height: 0.8; margin-bottom: 1.5rem; }
+        .hero p { letter-spacing: 10px; font-size: 1.1rem; color: #aaa; margin-bottom: 3rem; }
+
+        /* --- SPLIT SECTION --- */
+        .split-section { display: flex; flex-wrap: wrap; min-height: 90vh; border-top: 1px solid #222; }
+        .split-box { flex: 1; min-width: 450px; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; border-right: 1px solid #111; }
+        .split-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; transition: 1.2s; filter: grayscale(100%) brightness(0.5); z-index: 0; background-size: cover; background-position: center; }
+        .split-box:hover .split-bg { transform: scale(1.08); filter: grayscale(0%) brightness(0.8); }
+        .split-content { position: relative; z-index: 2; text-align: center; }
+        .split-content h2 { font-size: 4.5rem; }
+
+        /* --- ABOUT --- */
+        .about-section { padding: 150px 0; background: #050505; }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center; }
+        .about-text h2 { font-size: 5rem; line-height: 0.9; margin-bottom: 40px; }
+        .about-text p { font-size: 1.3rem; color: #888; margin-bottom: 30px; }
+        .about-logo-frame { border: 1px solid #333; padding: 30px; background: #0a0a0a; border-radius: 8px; }
+
+        /* --- LOADOUT CARDS --- */
+        .pricing-section { padding: 150px 20px; text-align: center; background: #000; }
+        .pricing-header { font-size: 5rem; margin-bottom: 100px; }
+        .pricing-cards { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; }
+        .card { background: #080808; border: 1px solid #222; padding: 60px 40px; width: 380px; text-align: left; transition: 0.5s; }
+        .card:hover { transform: translateY(-20px); border-color: #fff; }
+        .card .price { font-size: 2rem; color: #fff; margin-bottom: 40px; display: block; font-family: 'Oswald'; border-bottom: 1px solid #333; padding-bottom: 20px; }
+        .card ul { list-style: none; margin-bottom: 40px; }
+        .card ul li { margin-bottom: 15px; color: #666; font-size: 0.9rem; border-bottom: 1px solid #111; padding-bottom: 5px; }
+
+        /* --- GALLERY GRID --- */
+        .full-gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 10px; padding: 10px; background: #000; }
+        .gallery-item-full { height: 550px; overflow: hidden; }
+        .gallery-item-full img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%); transition: 0.8s; }
+        .gallery-item-full:hover img { filter: grayscale(0%); transform: scale(1.05); }
+
+        /* --- BOOKING VIEW --- */
+        .booking-container { padding: 200px 20px 100px; max-width: 1100px; margin: 0 auto; }
+        .pricing-table { width: 100%; border-collapse: collapse; margin: 60px 0; border: 1px solid #222; }
+        .pricing-table th, .pricing-table td { padding: 25px; text-align: left; border: 1px solid #222; }
+        .pricing-table th { background: #111; font-family: 'Oswald'; color: #fff; }
+        .booking-form { display: grid; gap: 30px; background: #080808; padding: 60px; border: 1px solid #222; }
+        .form-group { display: flex; flex-direction: column; }
+        .form-group label { margin-bottom: 10px; font-size: 0.8rem; color: #555; text-transform: uppercase; }
+        .form-group input, .form-group select, .form-group textarea { background: #000; border: 1px solid #222; padding: 18px; color: #fff; font-family: 'Space Mono'; outline: none; }
+
+        .hidden { display: none !important; }
+        footer { background: #000; padding: 150px 20px; text-align: center; border-top: 1px solid #111; }
+        .contact-number { font-size: 3rem; font-family: 'Oswald'; display: block; margin: 20px 0; }
+
+        @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; } .nav-links { display: none; } }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-logo" onclick="showView('main-view')"><img src="Logo.jpg" alt="Logo"></div>
+        <div class="nav-links">
+            <button onclick="showView('main-view')">HOME</button>
+            <button onclick="showView('gallery-view')">GALLERY</button>
+            <button onclick="scrollToSection('about')">ABOUT</button>
+            <button onclick="scrollToSection('pricing')">LOADOUTS</button>
+            <button onclick="showView('booking-view')" class="btn-book-nav">BOOK NOW</button>
+        </div>
+    </nav>
+
+    <div id="main-view" class="view">
+        <header class="hero">
+            <div class="hero-content reveal">
+                <h1>HUNT THE<br>MOMENT.</h1>
+                <p>POWER • PRECISION • PERMANENCE</p>
+                <button onclick="showView('booking-view')" class="btn-book-nav" style="padding: 18px 50px;">INITIATE SHOOT</button>
+            </div>
+        </header>
+
+        <section class="split-section">
+            <div class="split-box">
+                <div class="split-bg" style="background-image: url('photo2.jpg.jpeg');"></div>
+                <div class="split-content reveal">
+                    <h2>THE GRIND</h2>
+                </div>
+            </div>
+            <div class="split-box">
+                <div class="split-bg" style="background-image: url('photo3.jpg.jpeg');"></div>
+                <div class="split-content reveal">
+                    <h2>THE LEGACY</h2>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about-section">
+            <div class="container about-grid">
+                <div class="about-text reveal">
+                    <h2>BEHIND<br>THE LENS</h2>
+                    <p>Like the Elephant, I bring presence. Like the Panther, I bring speed.</p>
+                    <p>Based in South Africa, capturing the raw energy of the arena and the altar.</p>
+                </div>
+                <div class="about-logo-frame reveal">
+                    <img src="Logo.jpg" alt="Ethan's Photography Logo">
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing" class="pricing-section">
+            <h2 class="pricing-header reveal">ARENA LOADOUTS</h2>
+            <div class="pricing-cards reveal">
+                <div class="card">
+                    <h3>THE GAMEDAY</h3><span class="price">R850 / GAME</span>
+                    <ul><li>Full Coverage</li><li>20 High-End Edits</li><li>24hr Turnaround</li></ul>
+                    <button onclick="showView('booking-view')" class="btn-book-nav" style="width:100%">SELECT</button>
+                </div>
+                <div class="card" style="border-color: #fff; transform: translateY(-15px);">
+                    <h3>THE VOW</h3><span class="price">FROM R6,500</span>
+                    <ul><li>8 Hours Coverage</li><li>Online Gallery</li><li>Highlight Film</li></ul>
+                    <button onclick="showView('booking-view')" class="btn-book-nav" style="width:100%; background:#fff; color:#000;">SELECT</button>
+                </div>
+                <div class="card">
+                    <h3>THE HYBRID</h3><span class="price">QUOTE REQ.</span>
+                    <ul><li>Commercial / Brands</li><li>Full Creative Direction</li><li>Licensing Included</li></ul>
+                    <button onclick="showView('booking-view')" class="btn-book-nav" style="width:100%">SELECT</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="gallery-view" class="view hidden">
+        <div style="padding: 180px 20px 60px; text-align: center;"><h1>THE ARCHIVES</h1></div>
+        <div class="full-gallery-grid">
+            <div class="gallery-item-full"><img src="photo6.jpg.jpeg"></div>
+            <div class="gallery-item-full"><img src="photo7.jpg.jpeg"></div>
+            <div class="gallery-item-full"><img src="photo8.jpg.jpeg"></div>
+            <div class="gallery-item-full"><img src="photo9.jpg.jpeg"></div>
+            <div class="gallery-item-full"><img src="photo10.jpg.jpeg"></div>
+            <div class="gallery-item-full"><img src="photo11.jpg.jpeg"></div>
+            <div class="gallery-item-full"><img src="photo12.jpg.jpeg"></div>
+            <div class="gallery-item-full"><img src="photo13.jpg.jpeg"></div>
+            <div class="gallery-item-full"><img src="photo14.jpg.jpeg"></div>
+            <div class="gallery-item-full"><img src="photo15.jpg.jpeg"></div>
+            <div class="gallery-item-full"><img src="photo16.jpg.jpeg"></div>
+            <div class="gallery-item-full"><img src="photo17.jpg.jpeg"></div>
+            <div class="gallery-item-full"><img src="photo18.jpg.jpeg"></div>
+            <div class="gallery-item-full"><img src="photo19.jpg.jpeg"></div>
+            <div class="gallery-item-full"><img src="photo20.jpg.jpeg"></div>
+        </div>
+    </div>
+
+    <div id="booking-view" class="view hidden">
+        <div class="booking-container">
+            <h1>BOOK THE HUNT</h1>
+            <table class="pricing-table">
+                <thead><tr><th>LOADOUT</th><th>INVESTMENT</th><th>HIGHLIGHTS</th></tr></thead>
+                <tbody>
+                    <tr><td>THE GAMEDAY</td><td>R850</td><td>Action Coverage + 24hr Turnaround</td></tr>
+                    <tr><td>THE VOW</td><td>R6,500+</td><td>Cinematic Wedding Storytelling</td></tr>
+                    <tr><td>THE HYBRID</td><td>QUOTE</td><td>Commercial & Branding Projects</td></tr>
+                </tbody>
+            </table>
+            <form class="booking-form" onsubmit="event.preventDefault(); alert('Transmission Sent!');">
+                <div class="form-group"><label>Name</label><input type="text" required></div>
+                <div class="form-group"><label>Loadout</label><select><option>Gameday</option><option>The Vow</option><option>Hybrid</option></select></div>
+                <div class="form-group"><label>Message</label><textarea rows="5"></textarea></div>
+                <button type="submit" class="btn-book-nav" style="width: 100%; padding: 25px;">SEND TRANSMISSION</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container reveal">
+            <h2>READY TO HUNT?</h2>
+            <a href="tel:+27820000000" class="contact-number">+27 82 000 0000</a>
+            <p style="margin-top: 50px; color: #333;">&copy; 2026 ETHAN'S PHOTOGRAPHY ZA</p>
+        </div>
+    </footer>
+
+    <script>
+        function showView(viewId) {
+            document.querySelectorAll('.view').forEach(v => v.classList.add('hidden'));
+            document.getElementById(viewId).classList.remove('hidden');
+            window.scrollTo(0,0);
+            revealOnScroll();
+        }
+        function scrollToSection(id) {
+            showView('main-view');
+            setTimeout(() => { 
+                const el = document.getElementById(id);
+                window.scrollTo({ top: el.offsetTop - 80, behavior: 'smooth' });
+            }, 100);
+        }
+        function revealOnScroll() {
+            document.querySelectorAll('.reveal').forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight - 50) el.classList.add('active');
+            });
+        }
+        window.addEventListener('scroll', revealOnScroll);
+        setTimeout(revealOnScroll, 500);
+    </script>
+</body>
+</html>
